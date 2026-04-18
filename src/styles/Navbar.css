@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   NAVBAR STYLES
+   NAVBAR — Glassmorphic with GSAP
    ═══════════════════════════════════════════════════ */
 
 .navbar {
@@ -8,110 +8,88 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 16px 8%;
+  padding: 0 8%;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: transparent;
-  backdrop-filter: none;
-  transition: all 0.3s ease;
-}
-
-.navbar.scrolled {
-  background: var(--nav-bg);
+  background: rgba(10, 10, 15, 0.6);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-color);
-  padding: 12px 8%;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav-logo {
-  font-size: 1.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
   font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.5px;
+  color: var(--accent);
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
-.nav-logo .dot {
+.nav-logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--accent);
+  font-family: var(--font-heading);
+  transition: all 0.3s ease;
+}
+
+.nav-logo-box:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 36px;
+  position: relative;
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-muted);
+  padding: 8px 0;
   position: relative;
-  padding: 4px 0;
   transition: color 0.3s ease;
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--gradient);
-  border-radius: 1px;
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover {
-  color: var(--text-primary);
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
-}
-
+.nav-link:hover,
 .nav-link.active {
-  color: var(--accent);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
   color: var(--text-primary);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
 }
 
-.theme-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: rotate(15deg);
+/* Sliding underline indicator */
+.nav-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
+/* Hamburger */
 .hamburger {
   display: none;
   flex-direction: column;
   gap: 5px;
   width: 28px;
-  background: none;
-  border: none;
-  cursor: pointer;
   padding: 4px;
+  z-index: 1001;
 }
 
 .hamburger span {
@@ -120,70 +98,44 @@
   background: var(--text-primary);
   border-radius: 2px;
   transition: all 0.3s ease;
+  transform-origin: center;
 }
 
 .hamburger.active span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
 }
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
+.hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-  .navbar {
-    padding: 14px 5%;
-  }
+  .navbar { padding: 0 6%; height: 64px; }
 
-  .navbar.scrolled {
-    padding: 10px 5%;
-  }
-
-  .hamburger {
-    display: flex;
-  }
+  .hamburger { display: flex; }
 
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
-    width: 70%;
-    max-width: 300px;
+    left: 0;
+    width: 100%;
     height: 100vh;
     flex-direction: column;
     justify-content: center;
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border-color);
-    gap: 24px;
-    transition: right 0.3s ease;
+    gap: 28px;
+    background: var(--bg-primary);
+    opacity: 0;
+    pointer-events: none;
     z-index: 999;
+    transition: none; /* GSAP handles this */
   }
 
   .nav-links.open {
-    right: 0;
-  }
-
-  .nav-link {
-    font-size: 1.1rem;
-  }
-
-  .mobile-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 998;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .mobile-overlay.open {
     opacity: 1;
     pointer-events: all;
   }
+
+  .nav-link { font-size: 1.3rem; }
+  .nav-indicator { display: none; }
 }

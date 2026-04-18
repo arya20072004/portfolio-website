@@ -1,104 +1,112 @@
 /* ═══════════════════════════════════════════════════
-   EXPERIENCE STYLES — Vertical Timeline
+   EXPERIENCE — Center Vertical Timeline
    ═══════════════════════════════════════════════════ */
 
-.experience-timeline {
+.timeline {
   position: relative;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
-  padding-left: 40px;
 }
 
-.experience-timeline::before {
-  content: '';
+/* Center line */
+.timeline-line {
   position: absolute;
-  left: 8px;
+  left: 50%;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+  transform-origin: top;
+  transform: translateX(-50%);
 }
 
 .timeline-item {
-  position: relative;
+  display: flex;
   margin-bottom: 48px;
+  position: relative;
 }
 
-.timeline-item:last-child {
-  margin-bottom: 0;
+.timeline-item:last-child { margin-bottom: 0; }
+
+/* Alternate sides */
+.timeline-item:nth-child(odd) {
+  justify-content: flex-start;
+  padding-right: calc(50% + 32px);
 }
 
+.timeline-item:nth-child(even) {
+  justify-content: flex-end;
+  padding-left: calc(50% + 32px);
+}
+
+/* Dot on the line */
 .timeline-dot {
   position: absolute;
-  left: -36px;
-  top: 6px;
-  width: 18px;
-  height: 18px;
+  left: 50%;
+  top: 16px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--bg-primary);
   border: 3px solid var(--accent);
+  transform: translateX(-50%);
   z-index: 2;
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 
 .timeline-card {
-  padding: 32px;
-  border-radius: 16px;
-  background: var(--bg-card);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
+  padding: 28px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: all 0.4s ease;
+  width: 100%;
 }
 
 .timeline-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(var(--accent-rgb), 0.3);
-  box-shadow: 0 16px 40px rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(108, 99, 255, 0.3);
+  box-shadow: 0 16px 48px rgba(108, 99, 255, 0.06);
 }
 
 .timeline-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 .timeline-role {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .timeline-duration {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--accent);
-  padding: 4px 12px;
-  border-radius: 20px;
-  background: rgba(var(--accent-rgb), 0.1);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent-glow);
   white-space: nowrap;
 }
 
 .timeline-company {
-  font-size: 1rem;
-  color: var(--accent);
+  font-size: 0.92rem;
+  color: var(--accent-2);
   font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.timeline-points {
-  list-style: none;
+  margin-bottom: 14px;
 }
 
 .timeline-points li {
   position: relative;
-  padding-left: 20px;
-  margin-bottom: 10px;
-  font-size: 0.92rem;
-  color: var(--text-secondary);
+  padding-left: 18px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -110,27 +118,24 @@
   font-weight: 700;
 }
 
-.timeline-points li:last-child {
-  margin-bottom: 0;
-}
-
-/* ── Responsive ── */
+/* Mobile: stack left */
 @media (max-width: 768px) {
-  .experience-timeline {
-    padding-left: 30px;
+  .timeline-line {
+    left: 16px;
+    transform: none;
   }
 
   .timeline-dot {
-    left: -26px;
-    width: 14px;
-    height: 14px;
+    left: 16px;
+    transform: translateX(-50%);
   }
 
-  .timeline-card {
-    padding: 24px 20px;
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even) {
+    padding-left: 48px;
+    padding-right: 0;
+    justify-content: flex-start;
   }
 
-  .timeline-header {
-    flex-direction: column;
-  }
+  .timeline-card { padding: 22px 18px; }
 }

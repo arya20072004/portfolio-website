@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FiMapPin, FiMail, FiGlobe } from 'react-icons/fi'
 import { HiOutlineAcademicCap } from 'react-icons/hi'
 import '../styles/About.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const infoItems = [
   { icon: <FiMapPin />, label: 'Location', value: 'Pune, Maharashtra, India' },
@@ -21,33 +25,53 @@ function About() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
+    const ctx = gsap.context(() => {
+      // Section header
+      gsap.from('.about .section-header', {
+        y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: '#about', start: 'top 80%' }
+      })
 
-    const elements = sectionRef.current?.querySelectorAll('.fade-in')
-    elements?.forEach(el => observer.observe(el))
+      // Photo
+      gsap.from('.about-photo-wrapper', {
+        scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.7)',
+        scrollTrigger: { trigger: '#about', start: 'top 70%' }
+      })
 
-    return () => observer.disconnect()
+      // Bio paragraphs stagger
+      gsap.from('.about-bio p, .about-info-item', {
+        y: 20, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
+        scrollTrigger: { trigger: '.about-bio', start: 'top 80%' }
+      })
+
+      // Stat cards
+      gsap.from('.stat-card', {
+        y: 30, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
+        scrollTrigger: { trigger: '.about-stats', start: 'top 85%' }
+      })
+    }, sectionRef.current)
+
+    return () => ctx.revert()
   }, [])
 
   return (
     <section className="section about" id="about" ref={sectionRef}>
-      <div className="section-header fade-in">
+      <div className="section-header">
         <span className="section-label">Get To Know Me</span>
         <h2 className="section-title">About Me</h2>
         <p className="section-subtitle">A glimpse into who I am and what drives me.</p>
       </div>
 
-      <div className="about-content">
-        <div className="about-text fade-in">
+      <div className="about-grid">
+        <div className="about-photo-wrapper">
+          <div className="about-photo-ring">
+            <div className="about-photo-ring-inner">
+              <img src="/profile.jpg" alt="Arya Sandeep Borhade" className="about-photo" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div className="about-bio">
           <p>
             I build <span className="highlight">data-driven applications</span> that turn raw data into actionable insights,
             with projects spanning <span className="highlight">sentiment analysis</span>, financial advisory systems,
@@ -75,15 +99,13 @@ function About() {
           </div>
         </div>
 
-        <div className="about-info fade-in">
-          <div className="about-stats">
-            {stats.map((stat, i) => (
-              <div className="stat-card" key={i}>
-                <div className="stat-number">{stat.number}</div>
-                <div className="stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+        <div className="about-stats">
+          {stats.map((stat, i) => (
+            <div className="stat-card" key={i}>
+              <div className="stat-number">{stat.number}</div>
+              <div className="stat-label">{stat.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

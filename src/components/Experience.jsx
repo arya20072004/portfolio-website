@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/Experience.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const experiences = [
   {
@@ -30,31 +34,51 @@ function Experience() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('visible')
-        })
-      },
-      { threshold: 0.1 }
-    )
+    const ctx = gsap.context(() => {
+      gsap.from('.experience .section-header', {
+        y: 30, opacity: 0, duration: 0.7,
+        scrollTrigger: { trigger: '#experience', start: 'top 80%' }
+      })
 
-    const elements = sectionRef.current?.querySelectorAll('.fade-in')
-    elements?.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
+      // Timeline line draws itself
+      gsap.from('.timeline-line', {
+        scaleY: 0, duration: 1.5, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.timeline',
+          start: 'top 80%',
+          end: 'bottom 60%',
+          scrub: 1,
+        }
+      })
+
+      // Cards alternate slide-in
+      const items = gsap.utils.toArray('.timeline-item')
+      items.forEach((item, i) => {
+        const fromX = i % 2 === 0 ? -60 : 60
+        gsap.from(item, {
+          x: fromX, opacity: 0, duration: 0.7, ease: 'power2.out',
+          scrollTrigger: { trigger: item, start: 'top 85%' }
+        })
+      })
+    }, sectionRef.current)
+
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section className="section" id="experience" ref={sectionRef}>
-      <div className="section-header fade-in">
+    <section className="section experience" id="experience" ref={sectionRef}>
+      <div className="section-header" style={{ textAlign: 'center' }}>
         <span className="section-label">Where I've Worked</span>
         <h2 className="section-title">Experience</h2>
-        <p className="section-subtitle">Professional experiences that shaped my skills.</p>
+        <p className="section-subtitle" style={{ margin: '0 auto' }}>
+          Professional experiences that shaped my skills.
+        </p>
       </div>
 
-      <div className="experience-timeline">
+      <div className="timeline">
+        <div className="timeline-line"></div>
         {experiences.map((exp, i) => (
-          <div className="timeline-item fade-in" key={i}>
+          <div className="timeline-item" key={i}>
             <div className="timeline-dot"></div>
             <div className="timeline-card">
               <div className="timeline-header">

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import {
-  FiCode, FiLayout, FiDatabase, FiCpu, FiTool, FiUsers
-} from 'react-icons/fi'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { FiCode, FiLayout, FiDatabase, FiCpu, FiTool, FiUsers } from 'react-icons/fi'
 import {
   SiPython, SiCplusplus, SiHtml5, SiCss, SiReact,
   SiFlask, SiMysql, SiScikitlearn, SiPandas, SiNumpy,
@@ -10,9 +10,11 @@ import {
 import { VscCode } from 'react-icons/vsc'
 import '../styles/Skills.css'
 
+gsap.registerPlugin(ScrollTrigger)
+
 const skillCategories = [
   {
-    title: 'Programming Languages',
+    title: 'Languages',
     icon: <FiCode />,
     skills: [
       { name: 'Python', icon: <SiPython /> },
@@ -69,23 +71,22 @@ function Skills() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('visible')
-        })
-      },
-      { threshold: 0.1 }
-    )
-
-    const elements = sectionRef.current?.querySelectorAll('.fade-in')
-    elements?.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
+    const ctx = gsap.context(() => {
+      gsap.from('.skills .section-header', {
+        y: 30, opacity: 0, duration: 0.7,
+        scrollTrigger: { trigger: '#skills', start: 'top 80%' }
+      })
+      gsap.from('.skill-card', {
+        y: 40, opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out',
+        scrollTrigger: { trigger: '.skills-grid', start: 'top 85%' }
+      })
+    }, sectionRef.current)
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section className="section" id="skills" ref={sectionRef}>
-      <div className="section-header fade-in">
+    <section className="section skills" id="skills" ref={sectionRef}>
+      <div className="section-header">
         <span className="section-label">What I Work With</span>
         <h2 className="section-title">Skills & Technologies</h2>
         <p className="section-subtitle">Tools and technologies I use to bring ideas to life.</p>
@@ -93,9 +94,11 @@ function Skills() {
 
       <div className="skills-grid">
         {skillCategories.map((cat, i) => (
-          <div className="skill-card fade-in" key={i}>
-            <div className="skill-card-icon">{cat.icon}</div>
-            <h3 className="skill-card-title">{cat.title}</h3>
+          <div className="skill-card" key={i}>
+            <div className="skill-card-header">
+              <div className="skill-card-icon">{cat.icon}</div>
+              <h3 className="skill-card-title">{cat.title}</h3>
+            </div>
             <div className="skill-pills">
               {cat.skills.map((skill, j) => (
                 <span className="skill-pill" key={j}>
